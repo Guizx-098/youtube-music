@@ -377,19 +377,51 @@ function makeSoundsUI(original, count) {
     }
   }
 
-  const iconTemplate = original.play_icon_1;
+  result.play_visual = {
+    type: "label",
+    text: "▶",
+    color: [1.00, 0.22, 0.26],
+    font_scale_factor: 1.3,
+    text_alignment: "center",
+    anchor_from: "center",
+    anchor_to: "center",
+    size: ["100%", "100%"],
+    layer: 3,
+    shadow: true
+  };
 
-  if (!iconTemplate) {
-    throw new Error("Não encontramos o modelo do ícone de reprodução.");
+  const toggleEntry = result.play_toggle?.controls?.find(control =>
+    Object.keys(control).some(key => key.endsWith("@common.toggle"))
+  );
+
+  if (!toggleEntry) {
+    throw new Error("Não encontramos o botão de reprodução.");
   }
 
-  for (let i = 1; i <= count; i++) {
-    result[`play_icon_${i}`] = JSON.parse(JSON.stringify(iconTemplate));
+  const toggleKey = Object.keys(toggleEntry).find(key =>
+    key.endsWith("@common.toggle")
+  );
+
+  const toggle = toggleEntry[toggleKey];
+
+  toggle.$unchecked_control = "phone_play_sounds.play_visual";
+  toggle.$unchecked_hover_control = "phone_play_sounds.play_visual";
+  toggle.$checked_control = "phone_play_sounds.evoker_stop_visual";
+  toggle.$checked_hover_control = "phone_play_sounds.evoker_stop_visual";
+
+  const content = result.row?.controls?.find(control => control.content)?.content;
+  const firstColumn = content?.controls?.find(control => control["1"])?.["1"];
+
+  if (!firstColumn?.controls) {
+    throw new Error("Não encontramos a coluna dos ícones das músicas.");
   }
+
+  firstColumn.controls = firstColumn.controls.filter(control =>
+    !Object.keys(control).some(key => key.startsWith("icon@"))
+  );
 
   return result;
 }
-
 function makeLanguageFile(originalText, selectedSongs) {
   const lines = originalText.split(/\r?\n/);
 
