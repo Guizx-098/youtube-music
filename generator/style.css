@@ -354,6 +354,16 @@ button {
   transition: width .2s;
 }
 
+#conversionCount {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 6px 0 0;
+}
+
+#conversionCount[hidden] {
+  display: none;
+}
+
 #generationStatus {
   color: var(--muted);
   font-size: 13px;

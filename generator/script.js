@@ -484,6 +484,12 @@ async function generatePack() {
     await showGenerationProgress(8, "Conversor carregado! Preparando músicas...");
 
     const audioFolder = "sounds/phone/music/";
+    const conversionCountStatus = document.getElementById("conversionCount");
+    let convertedSongs = 0;
+
+    conversionCountStatus.hidden = false;
+    conversionCountStatus.textContent =
+      `Músicas convertidas: 0 de ${selectedSongs.length}`;
 
     // Remove todos os áudios antigos da textura-base.
     for (const filename of Object.keys(zip.files)) {
@@ -532,6 +538,10 @@ async function generatePack() {
         }
 
         zip.file(audioFolder + outputName, outputData);
+
+        convertedSongs++;
+        conversionCountStatus.textContent =
+          `Músicas convertidas: ${convertedSongs} de ${selectedSongs.length}`;
 
       } finally {
         try {
