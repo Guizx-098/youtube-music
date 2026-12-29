@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>Gerador — YouTube Music</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="../index.html" class="back">← Voltar</a>
+    <span class="brand">YouTube <b>Music</b></span>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <span class="eyebrow">GERADOR DE TEXTURA</span>
+      <h1>Suas músicas.<br><span>Sua textura.</span></h1>
+      <p>Adicione músicas individualmente ou importe várias de uma vez usando um arquivo ZIP.</p>
+    </section>
+
+    <section class="upload-grid">
+      <button class="upload-card" id="selectMp3">
+        <span class="upload-icon">♫</span>
+        <strong>Selecionar músicas</strong>
+        <small>Escolha um ou vários arquivos MP3</small>
+        <span class="action">Escolher MP3</span>
+      </button>
+
+      <button class="upload-card" id="selectZip">
+        <span class="upload-icon">▣</span>
+        <strong>Importar arquivo ZIP</strong>
+        <small>Extração automática das músicas MP3</small>
+        <span class="action">Escolher ZIP</span>
+      </button>
+    </section>
+
+    <input id="mp3Input" type="file" accept=".mp3,audio/mpeg" multiple hidden>
+    <input id="zipInput" type="file" accept=".zip,application/zip" hidden>
+
+    <section class="library">
+      <div class="library-heading">
+        <div>
+          <h2>Suas músicas</h2>
+          <p id="counter">0 de 20 músicas</p>
+        </div>
+        <button id="clearAll" class="clear-btn" disabled>Limpar</button>
+      </div>
+
+      <div id="progressArea" class="progress-area" hidden>
+        <div class="progress-track"><div id="progressBar"></div></div>
+        <p id="progressText">Carregando...</p>
+      </div>
+
+      <div id="emptyState" class="empty-state">
+        <span>♫</span>
+        <strong>Nenhuma música adicionada</strong>
+        <p>Selecione arquivos MP3 ou importe um ZIP para começar.</p>
+      </div>
+
+      <div id="songList" class="song-list"></div>
+    </section>
+
+    <section class="next-step">
+      <div>
+        <strong>Próxima etapa</strong>
+        <p>Conversão para OGG e criação da textura Minecraft.</p>
+      </div>
+      <span class="coming">EM DESENVOLVIMENTO</span>
+    </section>
+
+    <p class="notice">Use arquivos de áudio que você tenha direito ou autorização para utilizar.</p>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
