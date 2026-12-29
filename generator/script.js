@@ -371,7 +371,9 @@ function makeSoundsUI(original, count) {
 
   for (const [key, value] of Object.entries(original)) {
     if (!/^play_icon_\d+$/.test(key)) {
-      result[key] = value;
+      result[key] = JSON.parse(
+        JSON.stringify(value).replace(/Играет/g, "Reproduzindo")
+      );
     }
   }
 
