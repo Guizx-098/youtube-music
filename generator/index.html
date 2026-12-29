@@ -21,23 +21,35 @@
     </section>
 
     <section class="upload-grid">
-      <button class="upload-card" id="selectMp3">
+      <button class="upload-card" id="selectFiles">
         <span class="upload-icon">♫</span>
         <strong>Selecionar músicas</strong>
-        <small>Escolha um ou vários arquivos MP3</small>
-        <span class="action">Escolher MP3</span>
-      </button>
-
-      <button class="upload-card" id="selectZip">
-        <span class="upload-icon">▣</span>
-        <strong>Importar arquivo ZIP</strong>
-        <small>Extração automática das músicas MP3</small>
-        <span class="action">Escolher ZIP</span>
+        <small>Escolha vários arquivos MP3 ou um ZIP contendo as músicas da sua playlist.</small>
+        <span class="action">Selecionar arquivos</span>
       </button>
     </section>
 
-    <input id="mp3Input" type="file" accept=".mp3,audio/mpeg" multiple hidden>
-    <input id="zipInput" type="file" accept=".zip,application/zip" hidden>
+    <section class="kugo-promo">
+      <div class="kugo-promo-icon">♫</div>
+      <div class="kugo-promo-content">
+        <span class="kugo-promo-label">CONHEÇA MEU APLICATIVO</span>
+        <h2>Ainda não tem músicas no dispositivo?</h2>
+        <p>
+          Conheça o Kugo Tunes, aplicativo desenvolvido por Kugo.
+          Acesse a página oficial para conhecer o projeto e suas funcionalidades.
+        </p>
+        <a
+          class="kugo-promo-btn"
+          href="https://github.com/Guizx-098/Kugo-Tunes"
+          target="_blank"
+          rel="noopener noreferrer"
+        >BAIXE AQUI ↗</a>
+      </div>
+    </section>
+
+    <input id="fileInput" type="file"
+      accept=".mp3,.zip,audio/mpeg,application/zip"
+      multiple hidden>
 
     <section class="library">
       <div class="library-heading">
@@ -64,16 +76,27 @@
 
     <section class="next-step">
       <div>
-        <strong>Próxima etapa</strong>
-        <p>Conversão para OGG e criação da textura Minecraft.</p>
+        <strong>Gerar sua textura</strong>
+        <p>Converta suas músicas e crie seu pacote personalizado para Minecraft.</p>
       </div>
-      <span class="coming">EM DESENVOLVIMENTO</span>
+
+      <button id="generatePack" class="generate-btn" disabled>
+        Gerar textura (.mcpack)
+      </button>
+
+      <div id="generationArea" class="progress-area" hidden>
+        <div class="progress-track">
+          <div id="generationBar"></div>
+        </div>
+        <p id="generationStatus">Preparando...</p>
+      </div>
     </section>
 
     <p class="notice">Use arquivos de áudio que você tenha direito ou autorização para utilizar.</p>
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-  <script src="script.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script defer src="vendor/ffmpeg/ffmpeg.js?v=20261229e"></script>
+  <script defer src="script.js?v=20261229e"></script>
 </body>
 </html>

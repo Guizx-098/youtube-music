@@ -326,3 +326,129 @@ button {
     flex-direction: column;
   }
 }
+
+.generate-btn {
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 17px;
+  background: var(--red);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: opacity .2s, transform .2s;
+}
+
+.generate-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.generate-btn:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+#generationBar {
+  height: 100%;
+  width: 0;
+  background: var(--red);
+  transition: width .2s;
+}
+
+#generationStatus {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.next-step {
+  flex-wrap: wrap;
+}
+
+.next-step > div:last-child {
+  flex-basis: 100%;
+}
+
+
+/* Divulgação do Kugo Tunes */
+.kugo-promo {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 23px;
+  margin: 0 0 38px;
+  background: linear-gradient(135deg, #19191d, #211719);
+  border: 1px solid #54272b;
+  border-radius: 13px;
+}
+
+.kugo-promo-icon {
+  flex-shrink: 0;
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #302023;
+  color: var(--red);
+  font-size: 35px;
+}
+
+.kugo-promo-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.kugo-promo-label {
+  color: var(--red);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+
+.kugo-promo h2 {
+  margin: 8px 0;
+  font-size: 19px;
+}
+
+.kugo-promo p {
+  margin: 0 0 15px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.kugo-promo-btn {
+  display: inline-block;
+  padding: 11px 17px;
+  border-radius: 8px;
+  background: var(--red);
+  color: white;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: bold;
+  transition: transform .2s, opacity .2s;
+}
+
+.kugo-promo-btn:hover {
+  transform: translateY(-2px);
+  opacity: .9;
+}
+
+@media (max-width: 560px) {
+  .kugo-promo {
+    align-items: flex-start;
+    gap: 13px;
+    padding: 17px;
+  }
+
+  .kugo-promo-icon {
+    width: 43px;
+    height: 43px;
+    font-size: 27px;
+  }
+
+  .kugo-promo h2 {
+    font-size: 16px;
+  }
+}

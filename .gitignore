@@ -1,0 +1,13 @@
+generator/temp/
+generator/vendor/packages/
+
+# Backups e arquivos temporários
+*.bak
+*.backup
+*.backup-*
+*.debug-backup
+PY
+else:
+new_script
+generator/assets/base.tmp.mcpack
+*.pre-github-backup
